@@ -63,7 +63,7 @@ jobs:
         uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2.90.6
         with:
           # renovate: datasource=crate depName=cargo-codspeed versioning=semver
-          tool: cargo-codspeed@6.0.0
+          tool: cargo-codspeed@6.1.0
           # install-action has no manifest for cargo-codspeed. Build it from
           # crates.io with its lockfile rather than fetch a third-party
           # binary through cargo-binstall. Keep it at the version of the
