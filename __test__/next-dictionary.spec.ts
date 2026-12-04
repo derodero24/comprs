@@ -314,7 +314,7 @@ describe('the zstd frames of a Dictionary', () => {
   // digested for, unless the input has at least 128 KiB and at least 6
   // times as many bytes as the dictionary, its header included
   // (ZSTD_USE_CDICT_PARAMS_SRCSIZE_CUTOFF and _DICTSIZE_MULTIPLIER of zstd
-  // 1.5.7): such an input gets parameters for its size. Up to level 8,
+  // 1.6.0): such an input gets parameters for its size. Up to level 8,
   // smaller inputs of at most 512 KiB get the frames that
   // zstdCompressWithDict() writes with the bytes. Other inputs can get other
   // frames, so the tests only decompress those with the bytes. Above level

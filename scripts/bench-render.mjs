@@ -382,7 +382,11 @@ function formatNumber(value) {
     return '—';
   }
   if (Number(value.toFixed(1)) >= 100) {
-    return Math.round(value).toLocaleString('en-US');
+    // Group the digits by hand: toLocaleString() sets up ICU number
+    // formatting on its first call, and the first test of
+    // bench-report.spec.ts, the first to format a number this large, took
+    // 6.6 s on a busy Windows runner and timed out. The output is the same.
+    return String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
   return value.toFixed(Number(value.toFixed(2)) >= 10 ? 1 : 2);
 }
