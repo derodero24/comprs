@@ -16,7 +16,7 @@ importers:
         version: 0.28.2
       vite:
         specifier: 8.4.0
-        version: 8.4.0(@types/node@26.6.6)(esbuild@0.28.2)(terser@5.51.2)
+        version: 8.4.0(@types/node@26.6.6)(esbuild@0.28.2)(terser@5.51.4)
       webpack:
         specifier: 5.113.0
         version: 5.113.0(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.33)
@@ -679,8 +679,8 @@ packages:
     resolution: {integrity: sha512-NHFiWnAbMJxNNpBwiO7jJVGDuqMxT9/oV8v57RR+fgBQShkJil5inGD8/xWy0hjLyHQyX1tu27QANhlz3KBqCg==}
     engines: {node: '>=6'}
 
-  terser@5.51.2:
-    resolution: {integrity: sha512-bWnjSNscmuI+GJze6ZupnHP8G/cTcsJF+bXCeQknk2SHQsgbNJnLrqiH9jZ2W4STPVXH2mDKKRX3iwPhc9Cn/Q==}
+  terser@5.51.4:
+    resolution: {integrity: sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -1161,7 +1161,7 @@ snapshots:
     dependencies:
       jest-worker: 27.5.1
       schema-utils: 4.8.5(webpack@5.113.0(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.33))
-      terser: 5.51.2
+      terser: 5.51.4
       webpack: 5.113.0(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.33)
     optionalDependencies:
       esbuild: 0.28.2
@@ -1239,7 +1239,7 @@ snapshots:
 
   tapable@2.3.4: {}
 
-  terser@5.51.2:
+  terser@5.51.4:
     dependencies:
       '@jridgewell/source-map': 0.3.11
       acorn: 8.19.0
@@ -1259,7 +1259,7 @@ snapshots:
       escalade: 3.2.0
       picocolors: 1.1.1
 
-  vite@8.4.0(@types/node@26.6.6)(esbuild@0.28.2)(terser@5.51.2):
+  vite@8.4.0(@types/node@26.6.6)(esbuild@0.28.2)(terser@5.51.4):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -1271,7 +1271,7 @@ snapshots:
       esbuild: 0.28.2
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
-      terser: 5.51.2
+      terser: 5.51.4
 
   watchpack@2.6.4:
     dependencies:
