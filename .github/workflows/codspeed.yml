@@ -60,7 +60,7 @@ jobs:
           cache-bin: false
 
       - name: Install cargo-codspeed
-        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
         with:
           # renovate: datasource=crate depName=cargo-codspeed versioning=semver
           tool: cargo-codspeed@6.1.0
@@ -75,7 +75,7 @@ jobs:
         run: cargo codspeed build -p comprs-bench
 
       - name: Run benchmarks
-        uses: CodSpeedHQ/action@b1f28b5eccf7cb5bfe6a2a89cb3053eb67f1150c # v5.8.0
+        uses: CodSpeedHQ/action@ca909ca8b60401c041f627a1d9117aa90dce9524 # v5.8.1
         with:
           mode: simulation
           run: cargo codspeed run -p comprs-bench
