@@ -62,8 +62,8 @@ jobs:
         run: |
           dirs=(.changeset)
           if [ -d .changeset/pre ]; then dirs+=(.changeset/pre); fi
-          if find "${dirs[@]}" -maxdepth 1 ! -type d -name '*.md' ! -name '.*' ! -iname README.md \
-            ! -name AGENTS.md ! -name CLAUDE.md ! -name GEMINI.md -print -quit | grep -q .; then
+          if [ -n "$(find "${dirs[@]}" -maxdepth 1 ! -type d -name '*.md' ! -name '.*' ! -iname README.md \
+            ! -name AGENTS.md ! -name CLAUDE.md ! -name GEMINI.md -print -quit)" ]; then
             echo "found=true" >> "$GITHUB_OUTPUT"
           else
             echo "found=false" >> "$GITHUB_OUTPUT"
@@ -201,7 +201,7 @@ jobs:
           if err=$(npm view "@derodero24/comprs@${VERSION}" version 2>&1); then
             echo "Version ${VERSION} already published, skipping"
             echo "should_publish=false" >> "$GITHUB_OUTPUT"
-          elif echo "$err" | grep -q "E404"; then
+          elif grep -q "E404" <<< "$err"; then
             echo "Version ${VERSION} not yet published, proceeding"
             echo "should_publish=true" >> "$GITHUB_OUTPUT"
           else
@@ -445,7 +445,7 @@ jobs:
             echo "${MW_NAME}@${MW_VERSION} already published, skipping"
             exit 0
           }
-          if ! echo "$ERR" | grep -q "E404"; then
+          if ! grep -q "E404" <<< "$ERR"; then
             echo "Error checking ${MW_NAME}@${MW_VERSION}: $ERR"
             exit 1
           fi

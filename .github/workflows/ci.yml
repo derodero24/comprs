@@ -136,8 +136,9 @@ jobs:
           native=true
           if [ "$EVENT_NAME" = "pull_request" ]; then
             git fetch --no-tags --depth=1 origin "$BASE_SHA"
-            if ! git -c core.quotePath=false diff --name-only "$BASE_SHA" "$HEAD_SHA" \
-              | grep -qE '^(crates/|npm/|scripts/|\.cargo/|Cargo\.toml$|Cargo\.lock$|rust-toolchain|\.github/workflows/(build|ci|release)\.yml$)'; then
+            changed_files=$(git -c core.quotePath=false diff --name-only "$BASE_SHA" "$HEAD_SHA")
+            if ! grep -qE '^(crates/|npm/|scripts/|\.cargo/|Cargo\.toml$|Cargo\.lock$|rust-toolchain|\.github/workflows/(build|ci|release)\.yml$)' \
+              <<< "$changed_files"; then
               native=false
             fi
             # The napi-rs toolchain (@napi-rs/cli and the @napi-rs packages it
