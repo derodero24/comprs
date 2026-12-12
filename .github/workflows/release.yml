@@ -62,15 +62,15 @@ jobs:
         run: |
           dirs=(.changeset)
           if [ -d .changeset/pre ]; then dirs+=(.changeset/pre); fi
-          if find "${dirs[@]}" -maxdepth 1 ! -type d -name '*.md' ! -name '.*' ! -iname README.md \
-            ! -name AGENTS.md ! -name CLAUDE.md ! -name GEMINI.md -print -quit | grep -q .; then
+          if [ -n "$(find "${dirs[@]}" -maxdepth 1 ! -type d -name '*.md' ! -name '.*' ! -iname README.md \
+            ! -name AGENTS.md ! -name CLAUDE.md ! -name GEMINI.md -print -quit)" ]; then
             echo "found=true" >> "$GITHUB_OUTPUT"
           else
             echo "found=false" >> "$GITHUB_OUTPUT"
           fi
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         if: steps.pending.outputs.found == 'true'
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.pending.outputs.found == 'true'
         with:
           node-version-file: .nvmrc
@@ -120,7 +120,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
@@ -188,7 +188,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
 
@@ -201,7 +201,7 @@ jobs:
           if err=$(npm view "@derodero24/comprs@${VERSION}" version 2>&1); then
             echo "Version ${VERSION} already published, skipping"
             echo "should_publish=false" >> "$GITHUB_OUTPUT"
-          elif echo "$err" | grep -q "E404"; then
+          elif grep -q "E404" <<< "$err"; then
             echo "Version ${VERSION} not yet published, proceeding"
             echo "should_publish=true" >> "$GITHUB_OUTPUT"
           else
@@ -233,7 +233,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
@@ -243,7 +243,7 @@ jobs:
           targets: wasm32-unknown-unknown
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Install wasm-pack
-        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
         with:
           # renovate: datasource=crate depName=wasm-pack versioning=semver
           tool: wasm-pack@0.15.1
@@ -280,7 +280,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
@@ -428,7 +428,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
@@ -445,7 +445,7 @@ jobs:
             echo "${MW_NAME}@${MW_VERSION} already published, skipping"
             exit 0
           }
-          if ! echo "$ERR" | grep -q "E404"; then
+          if ! grep -q "E404" <<< "$ERR"; then
             echo "Error checking ${MW_NAME}@${MW_VERSION}: $ERR"
             exit 1
           fi
