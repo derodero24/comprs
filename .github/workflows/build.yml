@@ -85,7 +85,7 @@ jobs:
           node-version-file: .nvmrc
           cache: ${{ inputs.cache && 'pnpm' || '' }}
           package-manager-cache: ${{ inputs.cache }}
-      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           toolchain: stable
           targets: ${{ matrix.settings.target }}
@@ -100,7 +100,7 @@ jobs:
 
       - name: Install cargo-zigbuild
         if: matrix.settings.use-zig
-        uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
+        uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
         with:
           # renovate: datasource=crate depName=cargo-zigbuild versioning=semver
           tool: cargo-zigbuild@0.24.1
