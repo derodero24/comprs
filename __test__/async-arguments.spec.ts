@@ -68,13 +68,7 @@ const dict = Buffer.from('async argument dictionary');
 
 /** The kinds of parameters that the *Async functions take. */
 type Parameter =
-  | 'data'
-  | 'dict'
-  | 'level'
-  | 'capacity'
-  | 'maxOutputSize'
-  | 'samples'
-  | 'maxDictSize';
+  'data' | 'dict' | 'level' | 'capacity' | 'maxOutputSize' | 'samples' | 'maxDictSize';
 
 /** A valid value of each parameter, and invalid ones. */
 const VALUES: Record<Parameter, { valid: unknown; invalid: readonly unknown[] }> = {
