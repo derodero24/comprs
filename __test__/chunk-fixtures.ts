@@ -1,10 +1,6 @@
 /** The kinds of binary chunks that the Web streams accept. */
 export type ChunkKind =
-  | 'Uint8Array'
-  | 'ArrayBuffer'
-  | 'DataView'
-  | 'Uint16Array'
-  | 'SharedArrayBuffer';
+  'Uint8Array' | 'ArrayBuffer' | 'DataView' | 'Uint16Array' | 'SharedArrayBuffer';
 
 /** A chunk of one of the kinds in {@link ChunkKind}. */
 export type Chunk = ArrayBufferLike | ArrayBufferView;
