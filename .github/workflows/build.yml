@@ -100,10 +100,10 @@ jobs:
 
       - name: Install cargo-zigbuild
         if: matrix.settings.use-zig
-        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
         with:
           # renovate: datasource=crate depName=cargo-zigbuild versioning=semver
-          tool: cargo-zigbuild@0.25.0
+          tool: cargo-zigbuild@0.25.1
           fallback: none
 
       # The hash pins the x86_64 wheel, the only file these x64 hosts install.
