@@ -1,0 +1,10 @@
+Copyright notice of src/arena.rs, the arena API of the mimalloc crate, whose
+header names OscarTHZhang besides Microsoft Research and Daan Leijen, copied
+verbatim from mimalloc 3.7.3.
+
+/* ----------------------------------------------------------------------------
+Copyright (c) 2018-2026, OscarTHZhang, Microsoft Research, Daan Leijen
+This is free software; you can redistribute it and/or modify it under the
+terms of the MIT license. A copy of the license can be found in the file
+"LICENSE" at the root of this distribution.
+-----------------------------------------------------------------------------*/
