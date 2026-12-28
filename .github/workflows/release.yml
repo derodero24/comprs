@@ -149,7 +149,7 @@ jobs:
       # nothing is pushed.
       - name: Create or update the version PR
         id: changesets
-        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           version-script: git apply ${{ runner.temp }}/version/version.patch
           pr-title: "chore(release): version packages"
@@ -243,10 +243,10 @@ jobs:
           targets: wasm32-unknown-unknown
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Install wasm-pack
-        uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+        uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
         with:
           # renovate: datasource=crate depName=wasm-pack versioning=semver
-          tool: wasm-pack@0.15.1
+          tool: wasm-pack@0.15.2
           fallback: none
       - name: Build wasm-bindgen
         run: pnpm run build:wasm-bindgen

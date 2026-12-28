@@ -137,7 +137,7 @@ jobs:
         with:
           toolchain: ${{ env.NIGHTLY }}
       - name: Install cargo-fuzz
-        uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+        uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
         with:
           # renovate: datasource=crate depName=cargo-fuzz versioning=semver
           tool: cargo-fuzz@0.13.2
