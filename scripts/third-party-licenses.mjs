@@ -110,19 +110,19 @@ const LICENSE_FILE = /^(licen[cs]e|copying|notice|copyright|unlicense)([.-].*)?$
  * and used under that BSD license, so zstd/COPYING, the GPLv2 alternative,
  * is left out.
  *
- * libmimalloc-sys, which the musl builds link, builds the mimalloc C library
- * (version 2, without the crate's v3 feature) from its sources, whose MIT
- * license (Microsoft, Daan Leijen) is c_src/mimalloc/v2/LICENSE; the
- * crate's own LICENSE.txt covers only the Rust bindings. The headers of the
- * sources it compiles name Microsoft and Daan Leijen alone; the two that
- * name others, the Emscripten and the Windows ones, are not compiled for
- * musl.
+ * libmimalloc-sys, which the musl builds link, builds the mimalloc 3 C
+ * library from its sources, whose MIT license (Microsoft, Daan Leijen) is
+ * mimalloc/LICENSE. Since 3.0 the crate is published from microsoft/mimalloc
+ * (contrib/rust/sys) and ships no license file of its own, so that file is
+ * its only license text. The headers of the sources it compiles name
+ * Microsoft and Daan Leijen alone; the two that name others, the Emscripten
+ * and the Windows ones, are not compiled for musl.
  *
  * @type {Map<string, string[]>}
  */
 const EXTRA_FILES = new Map([
   ['zstd-sys', ['zstd/LICENSE']],
-  ['libmimalloc-sys', ['c_src/mimalloc/v2/LICENSE']],
+  ['libmimalloc-sys', ['mimalloc/LICENSE']],
 ]);
 
 /**
@@ -213,9 +213,14 @@ const LICENSES_DIR = join(import.meta.dirname, 'licenses');
  * linker keeps their code: a notice too many does no harm, and one too few
  * would.
  *
+ * The Rust sources of the mimalloc crate name Microsoft Research and Daan
+ * Leijen, as its repository license does, except src/arena.rs, which also
+ * names OscarTHZhang.
+ *
  * @type {Map<string, { source: string, copy: string }[]>}
  */
 const SOURCE_NOTICES = new Map([
+  ['mimalloc', [{ source: 'src/arena.rs', copy: 'mimalloc-arena.NOTICE' }]],
   [
     'zstd-sys',
     [
@@ -226,6 +231,17 @@ const SOURCE_NOTICES = new Map([
     ],
   ],
 ]);
+
+/**
+ * The repository license of the mimalloc crate, which since 3.0 is published
+ * from microsoft/mimalloc (contrib/rust) without a license file: the tag
+ * v3.7.3. libmimalloc-sys vendors the same file as mimalloc/LICENSE.
+ */
+const MIMALLOC_LICENSE = {
+  copy: 'mimalloc.LICENSE',
+  upstream:
+    'https://github.com/microsoft/mimalloc/blob/b6d7aea7fb5715860553ed358d8beccab6de7902/LICENSE',
+};
 
 /**
  * The repository license of napi and napi-sys: napi-rs/napi-rs at the tags
@@ -257,6 +273,7 @@ const NAPI_SYS_LICENSE = {
  * @type {Map<string, { copy: string, upstream: string }[]>}
  */
 const OVERRIDES = new Map([
+  ['mimalloc', [MIMALLOC_LICENSE]],
   ['napi', [NAPI_RS_LICENSE]],
   ['napi-sys', [NAPI_RS_LICENSE, NAPI_SYS_LICENSE]],
 ]);
